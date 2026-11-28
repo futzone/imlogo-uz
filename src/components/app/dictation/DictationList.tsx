@@ -11,6 +11,7 @@ import {
     LuRefreshCw,
     LuTimer,
     LuType,
+    LuSparkles,
 } from 'react-icons/lu';
 import clsx from 'clsx';
 
@@ -137,8 +138,17 @@ const DictationCard: React.FC<CardProps> = ({ dictation, done, onSelect }) => {
                     {done ? <LuCheck aria-hidden /> : <LuHeadphones aria-hidden />}
                 </span>
                 <span className="min-w-0 flex-1">
-                    <span className="block font-heading text-[17px] font-semibold leading-tight xl:text-xl">
+                    <span className="flex flex-wrap items-center gap-2 font-heading text-[17px] font-semibold leading-tight xl:text-xl">
                         {dictation.title}
+                        {dictation.ai && (
+                            <span
+                                title="Sun’iy intellekt bilan ovozlaştirilgan: erkak va ayol ovozi"
+                                className="inline-flex items-center gap-1 rounded-full bg-brand-gradient px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-white"
+                            >
+                                <LuSparkles size={11} aria-hidden />
+                                AI
+                            </span>
+                        )}
                     </span>
                     <span className="mt-2.5 flex flex-wrap gap-x-5 gap-y-2">
                         <MetaChip icon={<LuTimer aria-hidden />}>Davomiyligi: {dictation.time} min</MetaChip>

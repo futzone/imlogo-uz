@@ -13,11 +13,15 @@ interface DictationRecord {
     age?: string;
     time?: number;
     audio?: string;
+    audio_female?: string;
+    ai?: boolean;
     created?: string;
 }
 
 const toDictation = (record: DictationRecord): Dictation => {
     const text = record.text ?? '';
+    const file = (name?: string) =>
+        name ? `${BASE_URL}/api/files/${record.collectionId}/${record.id}/${encodeURIComponent(name)}` : null;
     return {
         id: record.id,
         title: record.title ?? '',
@@ -26,9 +30,9 @@ const toDictation = (record: DictationRecord): Dictation => {
         ageName: record.age ?? '',
         length: text.split(/\s+/).filter(Boolean).length,
         time: record.time ?? 0,
-        url: record.audio
-            ? `${BASE_URL}/api/files/${record.collectionId}/${record.id}/${encodeURIComponent(record.audio)}`
-            : null,
+        url: file(record.audio),
+        urlFemale: file(record.audio_female),
+        ai: record.ai === true,
         // PocketBase sanani "2026-02-25 05:27:05.102Z" ko'rinishida beradi.
         createdDate: record.created ? record.created.replace(' ', 'T') : null,
     };

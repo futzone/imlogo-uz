@@ -5,14 +5,16 @@ import { useEffect } from 'react';
 
 import DictationSession from '@/components/app/dictation/DictationSession';
 
-/** Diktant identifikatori manzildagi `?id=` parametridan olinadi. */
+/** Diktant identifikatori manzildagi `?id=`, ovoz esa `?ovoz=ayol` parametridan olinadi. */
 export default function DictationRoute() {
     const router = useRouter();
-    const id = useSearchParams().get('id');
+    const params = useSearchParams();
+    const id = params.get('id');
+    const voice = params.get('ovoz') === 'ayol' ? 'ayol' : 'erkak';
 
     useEffect(() => {
         if (!id) router.replace('/app');
     }, [id, router]);
 
-    return id ? <DictationSession key={id} id={id} /> : null;
+    return id ? <DictationSession key={id} id={id} voice={voice} /> : null;
 }

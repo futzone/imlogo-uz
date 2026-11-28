@@ -8,9 +8,20 @@ export interface Dictation {
     length: number;
     /** Diktant uchun ajratilgan vaqt (daqiqa) */
     time: number;
+    /** Erkak ovozi (oddiy diktantlarda — yagona audio). */
     url: string | null;
+    /** Ayol ovozi — faqat AI bilan ovozlashtirilgan diktantlarda. */
+    urlFemale?: string | null;
+    /** Matn sun'iy intellekt (Gapiring TTS) bilan ovozlashtirilgan. */
+    ai?: boolean;
     createdDate: string | null;
 }
+
+/** Diktant ovozi: erkak yoki ayol (ayol ovozi faqat AI diktantlarda bor). */
+export type DictationVoice = 'erkak' | 'ayol';
+
+export const dictationAudio = (dictation: Dictation, voice: DictationVoice): string | null =>
+    voice === 'ayol' && dictation.urlFemale ? dictation.urlFemale : dictation.url;
 
 export type ErrorType = 'IMLO' | 'PUNKTUATSION' | 'USLUBIY' | 'GRAFIK';
 

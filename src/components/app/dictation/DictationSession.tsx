@@ -12,14 +12,14 @@ import { formatTime } from '@/lib/app/format';
 import { fetchDictation } from '@/lib/app/pocketbase';
 import { saveWork } from '@/lib/app/storage';
 import { invalidateHistory } from '@/lib/app/history';
-import { Dictation, Work } from '@/lib/app/types';
+import { Dictation, dictationAudio, DictationVoice, Work } from '@/lib/app/types';
 import { useAuth } from '../auth/AuthProvider';
 import { Modal, ModalTitle } from '../Overlay';
 import PageScaffold from '../PageScaffold';
 import { AppButton, EmptyState, Spinner } from '../ui';
 
 /** Diktant yozish sahifasi: audio pleyer, taymer va matn kiritish maydoni. */
-const DictationSession: React.FC<{ id: string }> = ({ id }) => {
+const DictationSession: React.FC<{ id: string; voice: DictationVoice }> = ({ id, voice }) => {
     const [dictation, setDictation] = useState<Dictation | null>(() => findLoadedDictation(id) ?? null);
     const [failed, setFailed] = useState(false);
 
@@ -34,7 +34,7 @@ const DictationSession: React.FC<{ id: string }> = ({ id }) => {
         };
     }, [id, dictation]);
 
-    if (dictation) return <Session dictation={dictation} />;
+    if (dictation) return <Session dictation={dictation} voice={voice} />;
 
     return (
         <PageScaffold title="Diktant">
@@ -51,7 +51,7 @@ const DictationSession: React.FC<{ id: string }> = ({ id }) => {
     );
 };
 
-const Session: React.FC<{ dictation: Dictation }> = ({ dictation }) => {
+const Session: React.FC<{ dictation: Dictation; voice: DictationVoice }> = ({ dictation, voice }) => {
     const router = useRouter();
     const totalSeconds = dictation.time * 60;
 
@@ -198,7 +198,7 @@ const Session: React.FC<{ dictation: Dictation }> = ({ dictation }) => {
         >
             <audio
                 ref={audioRef}
-                src={dictation.url ?? undefined}
+                src={dictationAudio(dictation, voice) ?? undefined}
                 preload="auto"
                 onLoadedMetadata={syncDuration}
                 onDurationChange={syncDuration}
