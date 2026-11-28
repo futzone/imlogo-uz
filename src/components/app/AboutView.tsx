@@ -61,6 +61,7 @@ const AboutView: React.FC = () => {
                                 </AppButton>
                             ))}
                         </div>
+                        <TtsCredit />
                         <p className="mt-6 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
                             {APP_VERSION}
                         </p>
@@ -70,5 +71,34 @@ const AboutView: React.FC = () => {
         </DashboardPage>
     );
 };
+
+/** AI diktantlar ovozi: Gapiring modeli litsenziyasi (CC BY 4.0) manbani ko'rsatishni talab qiladi. */
+const TtsCredit: React.FC = () => (
+    <p className="mt-6 rounded-xl border border-line bg-primary/[0.03] px-4 py-3 text-sm text-muted">
+        <span className="font-semibold text-foreground">AI diktantlar ovozi:</span>{' '}
+        <a href="https://gapi.uz" target="_blank" rel="noopener noreferrer" className="text-primary underline-offset-2 hover:underline">
+            Gapiring by Gapi (gapi.uz)
+        </a>
+        , an adaptation of{' '}
+        <a
+            href="https://huggingface.co/kyutai/pocket-tts"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary underline-offset-2 hover:underline"
+        >
+            Kyutai Pocket TTS
+        </a>
+        ,{' '}
+        <a
+            href="https://creativecommons.org/licenses/by/4.0/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary underline-offset-2 hover:underline"
+        >
+            CC BY 4.0
+        </a>
+        .
+    </p>
+);
 
 export default AboutView;
