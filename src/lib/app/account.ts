@@ -109,6 +109,12 @@ export const signInWithGoogle = () => {
 
     let timer: ReturnType<typeof setInterval> | undefined;
     const closed = new Promise<never>((_, reject) => {
+        // Cross-origin isolated sahifada (/app/gapiring, COOP same-origin) oyna Google'ga ötişi bilan
+        // aloqa uziladi va `popup.closed` doim true bölib qoladi — u yerda faqat vaqt çegarasi işlatiladi.
+        if (window.crossOriginIsolated) {
+            timer = setTimeout(() => reject(new OAuthPopupError('Google oynasi javob bermadi')), 180_000);
+            return;
+        }
         timer = setInterval(() => {
             if (popup.closed) reject(new OAuthPopupError('Google oynasi yopildi'));
         }, 500);
@@ -123,6 +129,7 @@ export const signInWithGoogle = () => {
         });
     return Promise.race([auth, closed]).finally(() => {
         clearInterval(timer);
+        clearTimeout(timer);
         if (!popup.closed) popup.close();
     });
 };

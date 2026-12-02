@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/copy-ort.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/copy-ort.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
@@ -11,7 +13,8 @@
     "translit:test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/test-translit.ts",
     "pb:lib": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-pb-lib.ts",
     "typing:test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/test-typing-anticheat.ts",
-    "typing:sentences": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-typing-sentences.ts"
+    "typing:sentences": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-typing-sentences.ts",
+    "gapiring:test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/ts-resolve.mjs scripts/gapiring-test.ts"
   },
   "dependencies": {
     "@headlessui/react": "^2.1.8",
@@ -20,6 +23,7 @@
     "clsx": "^2.1.1",
     "framer-motion": "^11.11.9",
     "next": "^14.2.13",
+    "onnxruntime-web": "^1.23.2",
     "pocketbase": "^0.26.9",
     "react": "^18",
     "react-dom": "^18",

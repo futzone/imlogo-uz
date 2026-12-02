@@ -93,6 +93,7 @@ const structuredData = {
         'Audio diktantni avtomatik tekşiriş',
         'Özbekça tez yoziş maşqi (eski lotin, yangi lotin, kirill)',
         'Kirill, lotin va yangi özbek alifbosi orasida transliteratsiya',
+        'Özbekça matnni ovozga aylantiriş (TTS, Gapiring)',
         'Hamjamiyat reytingi va haftalik musobaqa',
       ],
       publisher: { '@id': 'https://imlogo.uz/#organization' },

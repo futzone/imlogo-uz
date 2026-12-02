@@ -48,6 +48,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 0.8,
         })),
         {
+            url: `${baseUrl}/app/gapiring`,
+            lastModified,
+            changeFrequency: 'monthly',
+            priority: 0.8,
+        },
+        {
             url: `${baseUrl}/app/loyiha`,
             lastModified,
             changeFrequency: 'monthly',

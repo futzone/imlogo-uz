@@ -26,6 +26,7 @@ export const generateMetadata = ({ params }: Props) => {
         title: `${section.title} — qöllanma`,
         description: section.description,
         path: `/qollanma/${section.slug}`,
+        keywords: section.keywords,
     });
 };
 
@@ -69,6 +70,35 @@ export default function DocSectionPage({ params }: Props) {
                                   author: { '@id': 'https://imlogo.uz/#organization' },
                                   publisher: { '@id': 'https://imlogo.uz/#organization' },
                               },
+                        ...(section.faq
+                            ? [
+                                  {
+                                      '@type': 'FAQPage',
+                                      '@id': `${url}#savollar`,
+                                      mainEntity: section.faq.map(faq => ({
+                                          '@type': 'Question',
+                                          name: faq.question,
+                                          acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+                                      })),
+                                  },
+                              ]
+                            : []),
+                        ...(section.howTo
+                            ? [
+                                  {
+                                      '@type': 'HowTo',
+                                      name: section.howTo.name,
+                                      inLanguage: 'uz',
+                                      totalTime: 'PT3M',
+                                      tool: { '@type': 'HowToTool', name: 'Brauzer (Chrome, Edge, Firefox yoki Safari)' },
+                                      step: section.howTo.steps.map((text, i) => ({
+                                          '@type': 'HowToStep',
+                                          position: i + 1,
+                                          text,
+                                      })),
+                                  },
+                              ]
+                            : []),
                         breadcrumbLd([
                             { name: 'Qöllanma', path: '/qollanma' },
                             { name: section.title, path: `/qollanma/${section.slug}` },

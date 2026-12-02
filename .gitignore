@@ -34,3 +34,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# onnxruntime-web (scripts/copy-ort.mjs nusxalaydi)
+/public/ort/

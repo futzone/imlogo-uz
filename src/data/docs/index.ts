@@ -1,6 +1,9 @@
 import { faqs } from '@/data/faq';
 import { boshlashContent } from './boshlash';
 import { diktantContent } from './diktant';
+import { gapiringContent, gapiringHowTo } from './gapiring';
+import { matndanNutqqaContent, matndanNutqqaFaqs } from './matndan-nutqqa';
+import type { IFAQ } from '@/types';
 import { hamjamiyatContent } from './hamjamiyat';
 import { qandayIshlaydiContent } from './qanday-ishlaydi';
 import { texnikContent } from './texnik';
@@ -16,6 +19,12 @@ export interface DocSection {
     group: string;
     /** Markdown (sarlavhasiz — sarlavha sahifaning o'zida chiqadi). */
     content: string;
+    /** Sahifaga xos kalit sözlar (meta keywords). */
+    keywords?: string[];
+    /** Matnda körinadigan savol-javoblar — FAQPage tuzilmaviy ma'lumoti uçun. */
+    faq?: IFAQ[];
+    /** Matnda körinadigan qadamlar — HowTo tuzilmaviy ma'lumoti uçun. */
+    howTo?: { name: string; steps: string[] };
 }
 
 const savollarContent = faqs.map(faq => `## ${faq.question}\n\n${faq.answer}`).join('\n\n');
@@ -55,6 +64,28 @@ export const docSections: DocSection[] = [
         description: 'Kirill, amaldagi lotin va yangi alifbo orasida ögiriş: 6 yönaliş, istisnolar luğati va transliteratsiya qoidalari.',
         group: 'Bölimlar',
         content: translatorContent,
+    },
+    {
+        slug: 'gapiring',
+        title: 'Gapiring',
+        description: 'Özbekça matnni ovozga aylantiriş: brauzerda (WASM), macOS, Windows va Android ilovalari, örnatiş, modellar, MCP va REST API.',
+        group: 'Bölimlar',
+        content: gapiringContent,
+        keywords: ['Gapiring', 'matnni ovozga aylantirish', 'o‘zbekcha TTS', 'text to speech uzbek', 'o‘zbekcha ovoz', 'Gapiring MCP'],
+        howTo: gapiringHowTo,
+    },
+    {
+        slug: 'matndan-nutqqa',
+        title: 'Matndan nutqqa va nutqdan matnga',
+        description: 'TTS (matnni ovozga aylantiriş) va STT (ovozni matnga aylantiriş) nima, farqi, qayerda kerak va özbek tili uçun qanday vositalar bor.',
+        group: 'Bölimlar',
+        content: matndanNutqqaContent,
+        keywords: [
+            'matndan nutqqa', 'nutqdan matnga', 'matnni ovozga aylantirish', 'ovozni matnga aylantirish',
+            'TTS', 'STT', 'text to speech uzbek', 'speech to text uzbek', 'o‘zbekcha ovoz',
+            'матндан нутққа', 'озвучка текста на узбекском', 'синтез речи узбекский',
+        ],
+        faq: matndanNutqqaFaqs,
     },
     {
         slug: 'hamjamiyat',

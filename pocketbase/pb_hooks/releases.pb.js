@@ -17,7 +17,8 @@ routerAdd('POST', '/api/imlogo/releases', e => {
     const version = String(body.version || '');
     const url = String(body.url || '');
     const size = Math.max(0, Math.floor(Number(body.size) || 0));
-    if (!['windows', 'macos'].includes(platform)) throw new BadRequestError('platform: windows yoki macos.');
+    const platforms = ['windows', 'macos', 'gapiring-windows', 'gapiring-macos', 'gapiring-android'];
+    if (!platforms.includes(platform)) throw new BadRequestError('platform: ' + platforms.join(', ') + '.');
     if (!/^\d+\.\d+\.\d+$/.test(version)) throw new BadRequestError('version: 1.2.3 koʻrinishida.');
     // Token sizib chiqsa ham havola faqat loyiha relizlariga olib boradi.
     if (!url.startsWith('https://github.com/futzone/imlogo/releases/download/')) throw new BadRequestError('url notoʻgʻri.');

@@ -3,13 +3,20 @@ import { NextResponse } from 'next/server';
 import { BASE_URL } from '@/lib/app/pocketbase';
 
 /**
- * Kompyuter ilovasini yuklab olish: oxirgi reliz havolasi PocketBase'dagi
+ * Kompyuter ilovasini (Imlo Go yoki Gapiring: gapiring-macos|windows|android) yuklab olish: oxirgi reliz havolasi PocketBase'dagi
  * `app_releases` dan olinadi (uni CI yangilaydi), fayl GitHub Releases'da.
  * Server javob bermasa yoki reliz hali bo'lmasa — zaxira havola.
  */
+// Gapiring relizlari ham futzone/imlogo'da (gapiring-v<versiya> teglari), lekin "latest" emas —
+// u Imlo Go'niki. Şuning uçun zaxira havola Gapiring relizlari röyxatiga olib boradi.
+const GAPIRING_RELEASES = 'https://github.com/futzone/imlogo/releases?q=gapiring&expanded=true';
+
 const fallbacks: Record<string, string> = {
     windows: 'https://jvqhqinpulczyhgckgbb.supabase.co/storage/v1/object/public/imlogo-audios/apps/Imlogo.exe',
     macos: 'https://github.com/futzone/imlogo/releases/latest',
+    'gapiring-macos': GAPIRING_RELEASES,
+    'gapiring-windows': GAPIRING_RELEASES,
+    'gapiring-android': GAPIRING_RELEASES,
 };
 
 export const revalidate = 300;

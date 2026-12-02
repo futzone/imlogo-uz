@@ -19,6 +19,7 @@ import {
     LuSmartphone,
     LuSparkles,
     LuUsers,
+    LuVolume2,
 } from 'react-icons/lu';
 
 import Logo from '@/components/Logo';
@@ -52,6 +53,7 @@ const nav: NavItem[] = [
     { label: 'Diktant', href: '/app', icon: <LuHeadphones size={19} aria-hidden /> },
     // Yo'nalish sahifaning o'zida tanlanadi — yon panelda bitta havola yetarli.
     { label: 'Translator', href: '/app/translator', icon: <LuLanguages size={19} aria-hidden />, prefix: '/app/translator' },
+    { label: 'Gapiring', href: '/app/gapiring', icon: <LuVolume2 size={19} aria-hidden /> },
     {
         label: 'Loyiha haqida',
         icon: <LuInfo size={19} aria-hidden />,

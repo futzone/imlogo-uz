@@ -7,7 +7,7 @@ interface FooterColumn {
 }
 
 export const footerDetails = {
-    description: "Özbek tili imlosi uçun oçiq va bepul platforma: audio diktant, özbekça tez yoziş, yangi alifbo translatori va hamjamiyat reytingi.",
+    description: "Özbek tili imlosi uçun oçiq va bepul platforma: audio diktant, özbekça tez yoziş, yangi alifbo translatori, matnni ovozga aylantiriş va hamjamiyat reytingi.",
     credit: "Loyiha Alişer Navoiy nomidagi Toşkent davlat özbek tili va adabiyoti universiteti «Kompyuter lingvistikasi» yönalişi bitiruvçisi Abdumalikova Gulşoda tomonidan bitiruv malakaviy işi sifatida boşlangan.",
     columns: [
         {
@@ -16,6 +16,7 @@ export const footerDetails = {
                 { text: "Audio diktant", url: "/app" },
                 { text: "Tez yoziş", url: "/app/tez-yozish" },
                 { text: "Translator", url: "/app/translator" },
+                { text: "Gapiring (ovozga aylantiriş)", url: "/app/gapiring" },
                 { text: "Hamjamiyat reytingi", url: "/app/hamjamiyat" },
                 { text: "Natijalarim", url: "/app/natijalar" },
             ],
@@ -29,6 +30,7 @@ export const footerDetails = {
             links: [
                 { text: "Qöllanma", url: "/qollanma" },
                 { text: "Yangi özbek alifbosi", url: "/qollanma/yangi-alifbo" },
+                { text: "Matndan nutqqa: TTS va STT", url: "/qollanma/matndan-nutqqa" },
                 { text: "Savol-javoblar", url: "/#savollar" },
                 { text: "Loyiha haqida", url: "/app/loyiha" },
                 { text: "Ilovalarimiz", url: "/app/loyiha/ilovalar" },

@@ -5,6 +5,7 @@ import AlphabetSection from "@/components/AlphabetSection";
 import Features from "@/components/Benefits/Features";
 import Audience from "@/components/Benefits/Audience";
 import TypingSection from "@/components/Typing/TypingSection";
+import GapiringSection from "@/components/GapiringSection";
 import Testimonials from "@/components/Testimonials";
 import Stats from "@/components/Stats";
 import FAQ from "@/components/FAQ";
@@ -34,6 +35,7 @@ const HomePage: React.FC = () => {
       <HowItWorks benefit={howItWorks} />
       <AlphabetSection />
       <TypingSection />
+      <GapiringSection />
       <Features benefit={features} />
       <Audience benefit={audience} />
       <Testimonials />

@@ -4,7 +4,7 @@ import { IFAQ } from "@/types";
 export const faqs: IFAQ[] = [
     {
         question: "Imlo Go bepulmi?",
-        answer: "Ha. Diktant, tez yoziş maşqi, translator va reyting — barçasi bepul. Röyxatdan ötmasdan ham töliq foydalaniş mumkin.",
+        answer: "Ha. Diktant, tez yoziş maşqi, translator, matnni ovozga aylantiriş (Gapiring) va reyting — barçasi bepul. Röyxatdan ötmasdan ham töliq foydalaniş mumkin.",
     },
     {
         question: "Yangi özbek alifbosida nima özgaradi?",
@@ -33,6 +33,10 @@ export const faqs: IFAQ[] = [
     {
         question: "Haftalik musobaqa qanday ötadi?",
         answer: "Har duşanba 00:00 da (Toşkent vaqti) yangi hafta boşlanadi. Hafta davomida tez yoziş va diktant natijalari alohida reytingda hisoblanadi, ötgan hafta ğoliblari esa Hamjamiyat sahifasida körsatiladi.",
+    },
+    {
+        question: "Özbekça matnni ovozga aylantirsa böladimi?",
+        answer: "Ha. Gapiring bölimi (imlogo.uz/app/gapiring) özbekça matnni tabiiy ovozda öqib beradi (text to speech): bepul, töğridan-töğri brauzerda, lotin, kirill va yangi alifbodagi matn bilan. Ovozni matnga aylantiriş (speech to text) esa Imlo Goʼda yöq.",
     },
     {
         question: "Telefon yoki kompyuter uçun ilova bormi?",

@@ -8,7 +8,7 @@ const SITE_URL = 'https://imlogo.uz';
  * Sayt matnlari oxirgi marta jiddiy yangilangan sana — sitemap va maqolalardagi
  * `dateModified` uchun. Har build'da yangi sana bersak, qidiruv tizimlari unga ishonmay qo'yadi.
  */
-export const CONTENT_UPDATED = '2026-10-27';
+export const CONTENT_UPDATED = '2026-12-02';
 
 interface PageSeo {
     title: string;
