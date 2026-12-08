@@ -32,8 +32,8 @@ const NewFeatures: React.FC = () => (
                         >
                             {feature.wide && (
                                 <>
-                                    <div aria-hidden className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-primary opacity-50 blur-[90px]" />
-                                    <div aria-hidden className="absolute -bottom-24 left-1/3 h-56 w-56 rounded-full bg-secondary opacity-30 blur-[90px]" />
+                                    <div aria-hidden className="absolute -right-20 -top-20 h-64 w-64 rounded-full soft-glow scale-150 text-primary opacity-50" />
+                                    <div aria-hidden className="absolute -bottom-24 left-1/3 h-56 w-56 rounded-full soft-glow scale-150 text-secondary opacity-30" />
                                 </>
                             )}
                             <div className="relative flex items-start justify-between gap-4">

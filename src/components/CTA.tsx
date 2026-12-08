@@ -16,8 +16,8 @@ const CTA: React.FC = () => {
                         aria-hidden
                         className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.06)_1px,transparent_1px)] bg-[size:50px_50px] [mask-image:radial-gradient(circle_at_center,black_40%,transparent_100%)]"
                     />
-                    <div aria-hidden className="absolute -bottom-40 left-1/2 h-80 w-[36rem] max-w-full -translate-x-1/2 rounded-full bg-primary opacity-60 blur-[120px]" />
-                    <div aria-hidden className="absolute -top-32 right-0 h-64 w-64 rounded-full bg-secondary opacity-30 blur-[120px]" />
+                    <div aria-hidden className="absolute -bottom-40 left-1/2 h-80 w-[36rem] max-w-full -translate-x-1/2 rounded-full soft-glow scale-150 text-primary opacity-60" />
+                    <div aria-hidden className="absolute -top-32 right-0 h-64 w-64 rounded-full soft-glow scale-150 text-secondary opacity-30" />
 
                     <div className="relative flex flex-col items-center">
                         <h2 className="max-w-2xl text-3xl font-bold text-balance md:text-5xl">{ctaDetails.heading}</h2>

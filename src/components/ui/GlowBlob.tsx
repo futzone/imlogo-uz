@@ -4,7 +4,7 @@ import clsx from 'clsx';
 const GlowBlob: React.FC<{ className?: string }> = ({ className }) => (
     <div
         aria-hidden
-        className={clsx('pointer-events-none absolute rounded-full blur-[120px]', className)}
+        className={clsx('pointer-events-none absolute rounded-full soft-glow scale-150', className)}
     />
 );
 

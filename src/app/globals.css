@@ -171,14 +171,41 @@ h1, h2, h3, h4, h5, h6 {
       #fef9ee 75%,
       #fffdf8 100%
     );
-  background-size: 200% 200%;
-  animation: hero-gradient-shift 12s ease infinite;
+  /* Animatsiya olib tashlandi: butun hero har kadrda qayta chizilardi (telefonda qotish) */
 }
 
-@keyframes hero-gradient-shift {
-  0% { background-position: 0% 0%; }
-  50% { background-position: 100% 100%; }
-  100% { background-position: 0% 0%; }
+/* Hero matni orqasidagi yumshoq oq dog' — blur filtrsiz, oddiy gradient */
+.hero-vignette {
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.45) 55%, transparent 90%);
+}
+
+/*
+ * Rangli yorug'lik dog'i. Avval `blur-[120px]` filtri edi — telefonda har scrollda
+ * qimmat qayta chiziladi. Radial gradient bir marta chiziladi va deyarli bepul.
+ * Rang `text-*` klassi orqali beriladi.
+ */
+.soft-glow {
+  background: radial-gradient(closest-side, currentColor, transparent);
+}
+
+/*
+ * Sensorli / kichik ekranlarda `backdrop-filter` (shisha effekti) o'chiriladi:
+ * Android'da scroll paytida eng ko'p kadr yo'qotadigan narsa shu.
+ */
+@media (hover: none), (max-width: 767px) {
+  .glass,
+  .backdrop-blur,
+  .backdrop-blur-sm,
+  .backdrop-blur-md,
+  .backdrop-blur-lg,
+  .backdrop-blur-xl {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .glass {
+    background-color: rgba(255, 255, 255, 0.94);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -57,8 +57,8 @@ const GapiringSection: React.FC = () => (
                     aria-label="Gapiring: matnni ovozga aylantirişni sinab köriş"
                     className="group relative block overflow-hidden rounded-3xl border border-line bg-[#14101f] p-6 text-white shadow-glow-card md:p-8"
                 >
-                    <div aria-hidden className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-primary opacity-50 blur-[90px]" />
-                    <div aria-hidden className="absolute -bottom-24 left-1/4 h-56 w-56 rounded-full bg-secondary opacity-30 blur-[90px]" />
+                    <div aria-hidden className="absolute -right-20 -top-20 h-64 w-64 rounded-full soft-glow scale-150 text-primary opacity-50" />
+                    <div aria-hidden className="absolute -bottom-24 left-1/4 h-56 w-56 rounded-full soft-glow scale-150 text-secondary opacity-30" />
                     <p className="relative font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">Matn</p>
                     <p className="relative mt-2 text-lg leading-relaxed md:text-xl">
                         Assalomu alaykum! Bugun 2-dekabr, soat 10:45. Kitobingizni men öqib beraman.
