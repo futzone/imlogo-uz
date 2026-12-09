@@ -58,6 +58,8 @@ Ranglar va brending uchun asosiy `primary color` loyihaga moslashtirilgan.
 ```
 
 ---
+[![Architecture diagram of futzone/imlogo-uz](https://gitdiagram.com/futzone/imlogo-uz/diagram.png)](https://gitdiagram.com/futzone/imlogo-uz?utm_source=readme&utm_medium=picture)
+---
 
 ## 📄 Litsenziya
 
