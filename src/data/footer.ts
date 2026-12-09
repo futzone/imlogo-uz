@@ -17,6 +17,7 @@ export const footerDetails = {
                 { text: "Tez yoziş", url: "/app/tez-yozish" },
                 { text: "Translator", url: "/app/translator" },
                 { text: "Gapiring (ovozga aylantiriş)", url: "/app/gapiring" },
+                { text: "Yangi alifbo klaviatura", url: "/app/klaviatura" },
                 { text: "Hamjamiyat reytingi", url: "/app/hamjamiyat" },
                 { text: "Natijalarim", url: "/app/natijalar" },
             ],

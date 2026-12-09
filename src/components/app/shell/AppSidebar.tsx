@@ -18,6 +18,7 @@ import {
     LuMessageSquare,
     LuSmartphone,
     LuSparkles,
+    LuSpellCheck,
     LuUsers,
     LuVolume2,
 } from 'react-icons/lu';
@@ -54,6 +55,7 @@ const nav: NavItem[] = [
     // Yo'nalish sahifaning o'zida tanlanadi — yon panelda bitta havola yetarli.
     { label: 'Translator', href: '/app/translator', icon: <LuLanguages size={19} aria-hidden />, prefix: '/app/translator' },
     { label: 'Gapiring', href: '/app/gapiring', icon: <LuVolume2 size={19} aria-hidden /> },
+    { label: 'Yangi alifbo klaviatura', href: '/app/klaviatura', icon: <LuSpellCheck size={19} aria-hidden /> },
     {
         label: 'Loyiha haqida',
         icon: <LuInfo size={19} aria-hidden />,

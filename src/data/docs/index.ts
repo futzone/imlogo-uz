@@ -5,6 +5,7 @@ import { gapiringContent, gapiringHowTo } from './gapiring';
 import { matndanNutqqaContent, matndanNutqqaFaqs } from './matndan-nutqqa';
 import type { IFAQ } from '@/types';
 import { hamjamiyatContent } from './hamjamiyat';
+import { klaviaturaContent, klaviaturaFaqs, klaviaturaHowTo } from '@/data/klaviatura';
 import { qandayIshlaydiContent } from './qanday-ishlaydi';
 import { texnikContent } from './texnik';
 import { tezYozishContent } from './tez-yozish';
@@ -73,6 +74,16 @@ export const docSections: DocSection[] = [
         content: gapiringContent,
         keywords: ['Gapiring', 'matnni ovozga aylantirish', 'o‘zbekcha TTS', 'text to speech uzbek', 'o‘zbekcha ovoz', 'Gapiring MCP'],
         howTo: gapiringHowTo,
+    },
+    {
+        slug: 'klaviatura',
+        title: 'Yangi alifbo klaviatura',
+        description: 'Imlo Klaviatura: eski lotinça yozganingiz yangi alifboga özi ögiriladi (sh → ş, ch → ç, o‘ → ö, g‘ → ğ). Windows va macOSʼda örnatiş, işlatiş va öçiriş.',
+        group: 'Bölimlar',
+        content: klaviaturaContent,
+        keywords: ['yangi alifbo klaviatura', 'o‘zbek klaviatura', 'ş ç ö ğ klaviatura', 'uzbek keyboard', 'Imlo Klaviatura'],
+        faq: klaviaturaFaqs,
+        howTo: klaviaturaHowTo,
     },
     {
         slug: 'matndan-nutqqa',
